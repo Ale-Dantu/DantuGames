@@ -1,0 +1,4340 @@
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
+<title>DantuGames — Arcade</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --black:#000;
+    --dark:#020607;
+    --panel:#050b0d;
+    --cyan:#00f5ff;
+    --cyan2:#00aeb8;
+    --white:#fff;
+    --gray:#70777a;
+    --gray2:#353b3d;
+    --red:#ff3150;
+    --yellow:#ffd21f;
+    --green:#38ff9c;
+}
+
+html{
+    min-height:100%;
+    background:#000;
+}
+
+body{
+    min-height:100vh;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(0,245,255,.10),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(0,245,255,.035),
+            transparent 40%
+        ),
+        #000;
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+}
+
+button:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+}
+
+.hidden{
+    display:none!important;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app{
+    width:min(100%,1100px);
+    min-height:100vh;
+    margin:auto;
+    padding:
+        max(18px,env(safe-area-inset-top))
+        16px
+        max(30px,env(safe-area-inset-bottom));
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header{
+    text-align:center;
+    padding-top:10px;
+}
+
+.logo{
+    font-size:clamp(2rem,8vw,4rem);
+    font-weight:950;
+    letter-spacing:5px;
+    line-height:1;
+}
+
+.logo span{
+    color:var(--cyan);
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 22px rgba(0,245,255,.75),
+        0 0 50px rgba(0,245,255,.25);
+}
+
+.subtitle{
+    margin-top:8px;
+    color:#555d60;
+    font-size:.58rem;
+    letter-spacing:5px;
+}
+
+
+/* =========================================================
+   SCREENS
+========================================================= */
+
+.screen{
+    width:100%;
+}
+
+.screen.hidden{
+    display:none;
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+.home-intro{
+    text-align:center;
+    margin:42px auto 25px;
+}
+
+.home-intro h1{
+    font-size:clamp(1.45rem,5vw,2rem);
+    letter-spacing:4px;
+}
+
+.home-intro p{
+    color:#646b6e;
+    margin-top:10px;
+    font-size:.7rem;
+    letter-spacing:1px;
+}
+
+.section-line{
+    width:65px;
+    height:3px;
+    margin:12px auto 0;
+    border-radius:20px;
+    background:var(--cyan);
+    box-shadow:0 0 15px var(--cyan);
+}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    width:100%;
+    max-width:980px;
+    margin:auto;
+}
+
+.game-card{
+    position:relative;
+    min-height:270px;
+    padding:25px 18px;
+    border:1px solid rgba(0,245,255,.2);
+    border-radius:22px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,245,255,.075),
+            rgba(0,0,0,.92)
+        );
+    cursor:pointer;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    transition:.25s ease;
+}
+
+.game-card::before{
+    content:"";
+    position:absolute;
+    inset:-100%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,245,255,.13),
+            transparent 35%
+        );
+    opacity:0;
+    transition:.3s;
+}
+
+.game-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--cyan);
+    box-shadow:
+        0 0 25px rgba(0,245,255,.15),
+        inset 0 0 25px rgba(0,245,255,.035);
+}
+
+.game-card:hover::before{
+    opacity:1;
+}
+
+.game-icon{
+    position:relative;
+    font-size:4rem;
+    margin:12px 0 20px;
+    filter:drop-shadow(0 0 10px rgba(0,245,255,.35));
+}
+
+.game-card h2{
+    position:relative;
+    font-size:1rem;
+    letter-spacing:2px;
+}
+
+.game-card p{
+    position:relative;
+    color:#666;
+    font-size:.65rem;
+    line-height:1.6;
+    margin-top:9px;
+}
+
+.play-label{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:17px;
+    padding:9px;
+    border:1px solid rgba(0,245,255,.3);
+    border-radius:10px;
+    color:var(--cyan);
+    font-size:.58rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+
+/* =========================================================
+   GAME TOPBAR
+========================================================= */
+
+.game-screen{
+    margin-top:25px;
+}
+
+.game-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.back-btn,
+.small-btn{
+    padding:9px 13px;
+    border:1px solid rgba(0,245,255,.35);
+    border-radius:11px;
+    background:transparent;
+    color:#aaa;
+    cursor:pointer;
+    font-size:.58rem;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.back-btn:hover,
+.small-btn:hover{
+    color:#000;
+    background:var(--cyan);
+    border-color:var(--cyan);
+}
+
+.game-name{
+    font-size:clamp(1rem,4vw,1.4rem);
+    letter-spacing:3px;
+    text-align:center;
+}
+
+.game-name::after{
+    content:"";
+    display:block;
+    width:38px;
+    height:2px;
+    margin:7px auto 0;
+    background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+}
+
+
+/* =========================================================
+   MODE CONTROLS
+========================================================= */
+
+.mode-panel{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.mode-btn,
+.level-btn{
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid rgba(0,245,255,.25);
+    background:transparent;
+    color:#666;
+    cursor:pointer;
+    font-size:.56rem;
+    font-weight:bold;
+}
+
+.mode-btn.active,
+.level-btn.active{
+    color:#fff;
+    border-color:var(--cyan);
+    background:rgba(0,245,255,.08);
+    box-shadow:0 0 12px rgba(0,245,255,.12);
+}
+
+.levels{
+    display:none;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:12px;
+}
+
+.levels.show{
+    display:flex;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+    min-height:28px;
+    text-align:center;
+    color:#666;
+    font-size:.68rem;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+.status span{
+    color:var(--cyan);
+    text-shadow:0 0 8px rgba(0,245,255,.55);
+}
+
+
+/* =========================================================
+   COMMON GAME BUTTONS
+========================================================= */
+
+.action-row{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.action{
+    min-height:42px;
+    padding:9px 15px;
+    border-radius:12px;
+    border:1px solid rgba(0,245,255,.4);
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    font-size:.6rem;
+    font-weight:bold;
+    letter-spacing:1px;
+    transition:.2s;
+}
+
+.action:hover{
+    color:#000;
+    background:var(--cyan);
+    border-color:var(--cyan);
+    box-shadow:0 0 18px rgba(0,245,255,.55);
+}
+
+.action.primary{
+    color:#000;
+    background:var(--cyan);
+    box-shadow:0 0 14px rgba(0,245,255,.25);
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result{
+    min-height:30px;
+    margin-top:15px;
+    text-align:center;
+    color:var(--cyan);
+    font-size:.9rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+
+/* =========================================================
+   SCORE
+========================================================= */
+
+.connect-score,
+.tic-score{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+}
+
+.tic-score{
+    margin-top:5px;
+}
+
+.player-score{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#888;
+    font-size:.65rem;
+    letter-spacing:1px;
+}
+
+.player-score strong{
+    min-width:28px;
+    color:var(--cyan);
+    font-size:1rem;
+    text-align:center;
+    text-shadow:0 0 8px rgba(0,245,255,.5);
+}
+
+#connectPlayer2Score,
+#ticPlayer2Score{
+    color:var(--yellow);
+    text-shadow:0 0 8px rgba(255,210,31,.5);
+}
+
+
+/* =========================================================
+   BATTAGLIA NAVALE
+========================================================= */
+
+.boards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    width:100%;
+}
+
+.board-section{
+    width:min(42vw,390px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.board-title{
+    color:#fff;
+    font-size:.65rem;
+    letter-spacing:2px;
+    margin-bottom:8px;
+    text-align:center;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.board{
+    width:100%;
+    aspect-ratio:1;
+    display:grid;
+    grid-template-columns:repeat(8,1fr);
+    grid-template-rows:repeat(8,1fr);
+    gap:3px;
+    padding:6px;
+    border:1px solid rgba(0,245,255,.35);
+    border-radius:17px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,245,255,.07),
+            rgba(0,0,0,.98)
+        );
+    box-shadow:0 0 25px rgba(0,245,255,.06);
+}
+
+.cell{
+    position:relative;
+    min-width:0;
+    min-height:0;
+    border:1px solid rgba(0,245,255,.2);
+    border-radius:4px;
+    background:#02090b;
+    cursor:pointer;
+    padding:0;
+    transition:.12s;
+}
+
+.cell:hover{
+    border-color:rgba(0,245,255,.85);
+    background:#06151a;
+}
+
+.cell.ship{
+    background:rgba(0,245,255,.2);
+    border-color:var(--cyan);
+    box-shadow:inset 0 0 8px rgba(0,245,255,.25);
+}
+
+.cell.preview{
+    background:rgba(0,245,255,.17);
+    border-color:var(--cyan);
+}
+
+.cell.invalid{
+    background:rgba(255,49,80,.18);
+    border-color:var(--red);
+}
+
+.cell.miss{
+    background:rgba(0,180,190,.18);
+}
+
+.cell.miss::after{
+    content:"";
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px var(--cyan);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.cell.hit{
+    background:rgba(255,49,80,.25);
+    border-color:var(--red);
+    box-shadow:0 0 9px rgba(255,49,80,.45);
+}
+
+.cell.hit::after{
+    content:"×";
+    position:absolute;
+    color:var(--red);
+    font-size:1rem;
+    font-weight:bold;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-53%);
+    text-shadow:0 0 8px var(--red);
+}
+
+.cell.sunk{
+    background:rgba(255,49,80,.42);
+    border-color:var(--red);
+    box-shadow:0 0 14px rgba(255,49,80,.6);
+}
+
+.fleet{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:13px auto 0;
+    max-width:650px;
+}
+
+.ship-choice{
+    padding:7px 9px;
+    border-radius:9px;
+    background:transparent;
+    color:#777;
+    border:1px solid rgba(0,245,255,.25);
+    cursor:pointer;
+    font-size:.54rem;
+}
+
+.ship-choice.active{
+    color:var(--cyan);
+    border-color:var(--cyan);
+}
+
+.ship-choice.used{
+    opacity:.3;
+    cursor:not-allowed;
+    text-decoration:line-through;
+}
+
+.ship-choice:disabled{
+    cursor:not-allowed;
+}
+
+
+/* =========================================================
+   FORZA 4
+========================================================= */
+
+.connect-wrap{
+    width:min(94vw,620px);
+    margin:auto;
+}
+
+.dot{
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    display:inline-block;
+}
+
+.dot.red{
+    background:var(--red);
+    box-shadow:0 0 10px rgba(255,49,80,.7);
+}
+
+.dot.yellow{
+    background:var(--yellow);
+    box-shadow:0 0 10px rgba(255,210,31,.5);
+}
+
+.connect-board{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:7px;
+    padding:10px;
+    border:1px solid rgba(0,245,255,.35);
+    border-radius:20px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,245,255,.1),
+            #020607
+        );
+    box-shadow:0 0 30px rgba(0,245,255,.08);
+}
+
+.connect-cell{
+    aspect-ratio:1;
+    border-radius:50%;
+    border:1px solid rgba(0,245,255,.18);
+    background:#02090b;
+    cursor:pointer;
+    padding:0;
+    transition:.15s;
+}
+
+.connect-cell:hover{
+    border-color:rgba(0,245,255,.65);
+    background:#071317;
+}
+
+.connect-cell.red{
+    background:var(--red);
+    border-color:#ff7185;
+    box-shadow:
+        0 0 12px rgba(255,49,80,.6),
+        inset 0 -4px 7px rgba(0,0,0,.2);
+}
+
+.connect-cell.yellow{
+    background:var(--yellow);
+    border-color:#ffe976;
+    box-shadow:
+        0 0 12px rgba(255,210,31,.5),
+        inset 0 -4px 7px rgba(0,0,0,.2);
+}
+
+.connect-cell.win{
+    animation:winPulse .65s infinite alternate;
+}
+
+@keyframes winPulse{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.08);
+        filter:brightness(1.35);
+    }
+}
+
+
+/* =========================================================
+   TRIS
+========================================================= */
+
+.tic-wrap{
+    width:min(92vw,430px);
+    margin:auto;
+}
+
+.tic-board{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    padding:8px;
+}
+
+.tic-cell{
+    aspect-ratio:1;
+    border:1px solid rgba(0,245,255,.3);
+    border-radius:17px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,245,255,.06),
+            #020607
+        );
+    color:#fff;
+    cursor:pointer;
+    font-size:clamp(3rem,14vw,5rem);
+    font-weight:900;
+    line-height:1;
+    transition:.18s;
+}
+
+.tic-cell:hover{
+    border-color:var(--cyan);
+    background:rgba(0,245,255,.08);
+    box-shadow:0 0 18px rgba(0,245,255,.12);
+}
+
+.tic-cell.x{
+    color:var(--cyan);
+    text-shadow:0 0 18px rgba(0,245,255,.75);
+}
+
+.tic-cell.o{
+    color:var(--red);
+    text-shadow:0 0 18px rgba(255,49,80,.65);
+}
+
+.tic-cell.win{
+    background:rgba(0,245,255,.12);
+    border-color:var(--cyan);
+    animation:ticWin .65s infinite alternate;
+}
+
+@keyframes ticWin{
+    to{
+        transform:scale(.96);
+        box-shadow:0 0 25px rgba(0,245,255,.25);
+    }
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.94);
+    backdrop-filter:blur(7px);
+}
+
+.overlay.show{
+    display:flex;
+}
+
+.overlay-box{
+    width:min(90vw,430px);
+    padding:30px 22px;
+    text-align:center;
+    border:1px solid var(--cyan);
+    border-radius:23px;
+    background:#020505;
+    box-shadow:
+        0 0 40px rgba(0,245,255,.18),
+        inset 0 0 30px rgba(0,245,255,.025);
+}
+
+.overlay-icon{
+    font-size:2.7rem;
+    margin-bottom:12px;
+}
+
+.overlay-box h2{
+    margin-bottom:10px;
+    font-size:1.25rem;
+    letter-spacing:2px;
+}
+
+.overlay-box p{
+    margin-bottom:20px;
+    color:#777;
+    font-size:.72rem;
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+    text-align:center;
+    margin-top:38px;
+    color:#272c2e;
+    font-size:.52rem;
+    letter-spacing:3px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:760px){
+
+    .app{
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .games{
+        grid-template-columns:1fr;
+        gap:12px;
+        max-width:480px;
+    }
+
+    .game-card{
+        min-height:155px;
+        display:grid;
+        grid-template-columns:75px 1fr;
+        grid-template-rows:auto auto;
+        text-align:left;
+        padding:18px;
+        align-items:center;
+    }
+
+    .game-icon{
+        grid-row:1/3;
+        font-size:3rem;
+        margin:0;
+        text-align:center;
+    }
+
+    .game-card h2{
+        align-self:end;
+    }
+
+    .game-card p{
+        align-self:start;
+        margin-top:5px;
+        padding-right:65px;
+    }
+
+    .play-label{
+        width:auto;
+        left:auto;
+        right:12px;
+        bottom:12px;
+        padding:7px 9px;
+        font-size:.5rem;
+    }
+
+    .home-intro{
+        margin-top:30px;
+    }
+
+    .boards{
+        gap:7px;
+    }
+
+    .board-section{
+        width:calc(50vw - 13px);
+    }
+
+    .board{
+        gap:2px;
+        padding:4px;
+        border-radius:12px;
+    }
+
+    .cell{
+        border-radius:3px;
+    }
+
+    .fleet{
+        padding:0 5px;
+    }
+
+    .ship-choice{
+        font-size:.48rem;
+        padding:7px 6px;
+    }
+
+    .game-topbar{
+        margin-bottom:15px;
+    }
+
+    .back-btn,
+    .small-btn{
+        padding:8px 9px;
+        font-size:.5rem;
+    }
+
+    .game-name{
+        font-size:.85rem;
+        letter-spacing:2px;
+    }
+
+    .connect-wrap{
+        width:96vw;
+    }
+
+    .connect-board{
+        gap:4px;
+        padding:7px;
+        border-radius:15px;
+    }
+
+    .tic-wrap{
+        width:94vw;
+    }
+
+    .tic-board{
+        gap:6px;
+        padding:5px;
+    }
+
+    .tic-cell{
+        border-radius:12px;
+    }
+
+    .connect-score,
+    .tic-score{
+        gap:12px;
+    }
+
+    .player-score{
+        font-size:.55rem;
+    }
+}
+
+@media(max-width:380px){
+
+    .logo{
+        letter-spacing:3px;
+    }
+
+    .subtitle{
+        letter-spacing:3px;
+    }
+
+    .mode-btn,
+    .level-btn{
+        padding:7px 8px;
+        font-size:.5rem;
+    }
+
+    .board-title{
+        font-size:.52rem;
+    }
+
+    .status{
+        font-size:.58rem;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+    <div class="logo">
+        DANTU<span>GAMES</span>
+    </div>
+
+    <div class="subtitle">
+        PLAY • COMPETE • WIN
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section id="homeScreen" class="screen">
+
+    <div class="home-intro">
+
+        <h1>SCEGLI IL TUO GIOCO</h1>
+
+        <div class="section-line"></div>
+
+        <p>Tre giochi. Una sola arena.</p>
+
+    </div>
+
+    <div class="games">
+
+        <button class="game-card" data-open="battle">
+
+            <div class="game-icon">⚓</div>
+
+            <h2>BATTAGLIA NAVALE</h2>
+
+            <p>
+                Posiziona la tua flotta,
+                trova le navi nemiche
+                e affondale tutte.
+            </p>
+
+            <span class="play-label">GIOCA →</span>
+
+        </button>
+
+
+        <button class="game-card" data-open="connect">
+
+            <div class="game-icon">🔴</div>
+
+            <h2>FORZA 4</h2>
+
+            <p>
+                Allinea quattro pedine
+                prima del tuo avversario.
+            </p>
+
+            <span class="play-label">GIOCA →</span>
+
+        </button>
+
+
+        <button class="game-card" data-open="tic">
+
+            <div class="game-icon">❌</div>
+
+            <h2>TRIS</h2>
+
+            <p>
+                Il classico tris.
+                Tre simboli in fila
+                per vincere.
+            </p>
+
+            <span class="play-label">GIOCA →</span>
+
+        </button>
+
+    </div>
+
+
+    <div class="footer">
+        DANTUGAMES © 2026
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BATTAGLIA NAVALE
+===================================================== -->
+
+<section id="battleScreen" class="screen game-screen hidden">
+
+    <div class="game-topbar">
+
+        <button class="back-btn" id="battleBack">
+            ← HOME
+        </button>
+
+        <div class="game-name">
+            BATTAGLIA NAVALE
+        </div>
+
+        <button class="small-btn" id="battleRestart">
+            ↻ RESET
+        </button>
+
+    </div>
+
+
+    <div class="mode-panel">
+
+        <button class="mode-btn battle-mode active" data-mode="two">
+            2 GIOCATORI
+        </button>
+
+        <button class="mode-btn battle-mode" data-mode="ai">
+            VS IA
+        </button>
+
+    </div>
+
+
+    <div class="levels" id="battleLevels">
+
+        <button class="level-btn battle-level active" data-level="easy">
+            FACILE
+        </button>
+
+        <button class="level-btn battle-level" data-level="medium">
+            MEDIA
+        </button>
+
+        <button class="level-btn battle-level" data-level="hard">
+            IMPOSSIBILE
+        </button>
+
+    </div>
+
+
+    <div class="status" id="battleStatus"></div>
+
+
+    <div class="boards">
+
+        <div class="board-section">
+
+            <div class="board-title" id="battleLeftTitle">
+                LA TUA FLOTTA
+            </div>
+
+            <div class="board" id="battleLeftBoard"></div>
+
+        </div>
+
+
+        <div class="board-section">
+
+            <div class="board-title" id="battleRightTitle">
+                BERSAGLIO
+            </div>
+
+            <div class="board" id="battleRightBoard"></div>
+
+        </div>
+
+    </div>
+
+
+    <div class="fleet" id="battleFleet">
+
+        <button class="ship-choice active" data-index="0">
+            CORAZZATA — 4
+        </button>
+
+        <button class="ship-choice" data-index="1">
+            INCROCIATORE — 3
+        </button>
+
+        <button class="ship-choice" data-index="2">
+            NAVE — 2
+        </button>
+
+        <button class="ship-choice" data-index="3">
+            NAVE — 2
+        </button>
+
+    </div>
+
+
+    <div class="action-row" id="battleControls">
+
+        <button class="action" id="battleRotate">
+            ↻ RUOTA
+        </button>
+
+        <button class="action primary" id="battleConfirm">
+            CONFERMA FLOTTA
+        </button>
+
+    </div>
+
+
+    <div class="result" id="battleResult"></div>
+
+</section>
+
+
+<!-- =====================================================
+     FORZA 4
+===================================================== -->
+
+<section id="connectScreen" class="screen game-screen hidden">
+
+    <div class="game-topbar">
+
+        <button class="back-btn" id="connectBack">
+            ← HOME
+        </button>
+
+        <div class="game-name">
+            FORZA 4
+        </div>
+
+        <button class="small-btn" id="connectRestart">
+            ↻ RESET
+        </button>
+
+    </div>
+
+
+    <div class="mode-panel">
+
+        <button class="mode-btn connect-mode active" data-mode="two">
+            2 GIOCATORI
+        </button>
+
+        <button class="mode-btn connect-mode" data-mode="ai">
+            VS IA
+        </button>
+
+    </div>
+
+
+    <div class="levels" id="connectLevels">
+
+        <button class="level-btn connect-level active" data-level="easy">
+            FACILE
+        </button>
+
+        <button class="level-btn connect-level" data-level="medium">
+            MEDIA
+        </button>
+
+        <button class="level-btn connect-level" data-level="hard">
+            IMPOSSIBILE
+        </button>
+
+    </div>
+
+
+    <div class="status" id="connectStatus"></div>
+
+
+    <div class="connect-score">
+
+        <div class="player-score">
+
+            <span class="dot red"></span>
+
+            <span id="connectPlayer1Name">
+                GIOCATORE 1
+            </span>
+
+            <strong id="connectPlayer1Score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="player-score">
+
+            <span class="dot yellow"></span>
+
+            <span id="connectPlayer2Name">
+                GIOCATORE 2
+            </span>
+
+            <strong id="connectPlayer2Score">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="connect-wrap">
+
+        <div class="connect-board" id="connectBoard"></div>
+
+    </div>
+
+
+    <div class="action-row">
+
+        <button class="action primary" id="connectNew">
+            NUOVA PARTITA
+        </button>
+
+    </div>
+
+
+    <div class="result" id="connectResult"></div>
+
+</section>
+
+
+<!-- =====================================================
+     TRIS
+===================================================== -->
+
+<section id="ticScreen" class="screen game-screen hidden">
+
+    <div class="game-topbar">
+
+        <button class="back-btn" id="ticBack">
+            ← HOME
+        </button>
+
+        <div class="game-name">
+            TRIS
+        </div>
+
+        <button class="small-btn" id="ticRestart">
+            ↻ RESET
+        </button>
+
+    </div>
+
+
+    <div class="mode-panel">
+
+        <button class="mode-btn tic-mode active" data-mode="two">
+            2 GIOCATORI
+        </button>
+
+        <button class="mode-btn tic-mode" data-mode="ai">
+            VS IA
+        </button>
+
+    </div>
+
+
+    <div class="levels" id="ticLevels">
+
+        <button class="level-btn tic-level active" data-level="easy">
+            FACILE
+        </button>
+
+        <button class="level-btn tic-level" data-level="medium">
+            MEDIA
+        </button>
+
+        <button class="level-btn tic-level" data-level="hard">
+            IMPOSSIBILE
+        </button>
+
+    </div>
+
+
+    <div class="status" id="ticStatus"></div>
+
+
+    <div class="tic-score">
+
+        <div class="player-score">
+
+            <span class="dot red"></span>
+
+            <span id="ticPlayer1Name">
+                GIOCATORE 1
+            </span>
+
+            <strong id="ticPlayer1Score">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="player-score">
+
+            <span class="dot yellow"></span>
+
+            <span id="ticPlayer2Name">
+                GIOCATORE 2
+            </span>
+
+            <strong id="ticPlayer2Score">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="tic-wrap">
+
+        <div class="tic-board" id="ticBoard"></div>
+
+    </div>
+
+
+    <div class="action-row">
+
+        <button class="action primary" id="ticNew">
+            NUOVA PARTITA
+        </button>
+
+    </div>
+
+
+    <div class="result" id="ticResult"></div>
+
+</section>
+
+</div>
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div class="overlay" id="overlay">
+
+    <div class="overlay-box">
+
+        <div class="overlay-icon" id="overlayIcon">
+            🎮
+        </div>
+
+        <h2 id="overlayTitle">
+            PASSAGGIO TURNO
+        </h2>
+
+        <p id="overlayText">
+            Passa il dispositivo al prossimo giocatore.
+        </p>
+
+        <button class="action primary" id="overlayButton">
+            SONO PRONTO
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   GLOBAL APP
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const screens = {
+    home:$("homeScreen"),
+    battle:$("battleScreen"),
+    connect:$("connectScreen"),
+    tic:$("ticScreen")
+};
+
+
+function showScreen(name){
+
+    Object.values(screens).forEach(screen=>{
+        screen.classList.add("hidden");
+    });
+
+    screens[name].classList.remove("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+const overlay = $("overlay");
+const overlayTitle = $("overlayTitle");
+const overlayText = $("overlayText");
+const overlayIcon = $("overlayIcon");
+const overlayButton = $("overlayButton");
+
+let overlayAction = null;
+
+
+function showOverlay(title,text,icon,action){
+
+    overlayTitle.textContent = title;
+    overlayText.textContent = text;
+    overlayIcon.textContent = icon || "🎮";
+
+    overlayAction = action;
+
+    overlay.classList.add("show");
+}
+
+
+function closeOverlay(){
+
+    overlay.classList.remove("show");
+
+    if(typeof overlayAction === "function"){
+
+        const action = overlayAction;
+
+        overlayAction = null;
+
+        action();
+    }
+}
+
+
+overlayButton.addEventListener(
+    "click",
+    closeOverlay
+);
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+document.querySelectorAll("[data-open]").forEach(card=>{
+
+    card.addEventListener("click",()=>{
+
+        const game = card.dataset.open;
+
+        showScreen(game);
+
+        if(game === "battle"){
+
+            /*
+             * NUOVA FUNZIONE:
+             * se siamo in 2 giocatori chiediamo
+             * i nomi prima di iniziare.
+             */
+            if(battleMode === "two"){
+                askBattlePlayerNames();
+            }
+
+            battleReset();
+        }
+
+        if(game === "connect"){
+
+            if(connectMode === "two"){
+                askConnectPlayerNames();
+            }
+
+            connectReset();
+        }
+
+        if(game === "tic"){
+
+            ticScore = {
+                x:0,
+                o:0
+            };
+
+            /*
+             * I nomi vengono richiesti solo
+             * nella modalità 2 giocatori.
+             */
+            if(ticMode === "two"){
+                askTicPlayerNames();
+            }
+
+            ticReset();
+        }
+
+    });
+
+});
+
+
+$("battleBack").addEventListener(
+    "click",
+    ()=>showScreen("home")
+);
+
+$("connectBack").addEventListener(
+    "click",
+    ()=>showScreen("home")
+);
+
+$("ticBack").addEventListener(
+    "click",
+    ()=>showScreen("home")
+);
+
+
+/* =========================================================
+   BATTAGLIA NAVALE
+========================================================= */
+
+const BATTLE_SIZE = 8;
+
+const BATTLE_FLEET = [
+    {
+        name:"CORAZZATA",
+        length:4
+    },
+    {
+        name:"INCROCIATORE",
+        length:3
+    },
+    {
+        name:"NAVE",
+        length:2
+    },
+    {
+        name:"NAVE",
+        length:2
+    }
+];
+
+let battleMode = "two";
+let battleDifficulty = "easy";
+
+let battlePlayer = 1;
+let battlePhase = "placement";
+let battleOrientation = "horizontal";
+let battleSelectedShip = 0;
+let battlePlaced = [];
+
+let battleP1;
+let battleP2;
+
+let battleCurrentBoard;
+let battleCurrentShips;
+let battleEnemyBoard;
+let battleEnemyShips;
+let battleShots;
+
+let battleAI = null;
+let battleActive = false;
+
+
+/* =========================================================
+   NOMI BATTAGLIA NAVALE
+========================================================= */
+
+let battlePlayer1Name = "GIOCATORE 1";
+let battlePlayer2Name = "GIOCATORE 2";
+
+
+function askBattlePlayerNames(){
+
+    const name1 =
+        prompt(
+            "Nome del Giocatore 1:",
+            ""
+        );
+
+    const name2 =
+        prompt(
+            "Nome del Giocatore 2:",
+            ""
+        );
+
+    battlePlayer1Name =
+        name1 && name1.trim()
+            ? name1.trim()
+            : "GIOCATORE 1";
+
+    battlePlayer2Name =
+        name2 && name2.trim()
+            ? name2.trim()
+            : "GIOCATORE 2";
+}
+
+
+function battleMatrix(){
+
+    return Array.from(
+        {length:BATTLE_SIZE},
+        ()=>Array(BATTLE_SIZE).fill(null)
+    );
+}
+
+
+function battlePlayerObject(){
+
+    return {
+        board:battleMatrix(),
+        ships:[],
+        shots:{},
+        shotsReceived:{}
+    };
+}
+
+
+function createBattleGrid(element){
+
+    element.innerHTML = "";
+
+    for(let r=0;r<BATTLE_SIZE;r++){
+
+        for(let c=0;c<BATTLE_SIZE;c++){
+
+            const cell = document.createElement("button");
+
+            cell.type = "button";
+            cell.className = "cell";
+
+            cell.dataset.row = r;
+            cell.dataset.col = c;
+
+            cell.addEventListener(
+                "mouseenter",
+                ()=>{
+                    if(
+                        element === $("battleLeftBoard") &&
+                        battlePhase === "placement"
+                    ){
+                        battlePreview(r,c);
+                    }
+                }
+            );
+
+            cell.addEventListener(
+                "click",
+                ()=>{
+                    battleCellClick(
+                        r,
+                        c,
+                        element
+                    );
+                }
+            );
+
+            element.appendChild(cell);
+        }
+    }
+}
+
+
+function battleGetCells(
+    row,
+    col,
+    length,
+    direction
+){
+
+    const cells = [];
+
+    for(let i=0;i<length;i++){
+
+        const r =
+            direction === "vertical"
+                ? row+i
+                : row;
+
+        const c =
+            direction === "horizontal"
+                ? col+i
+                : col;
+
+        if(
+            r<0 ||
+            r>=BATTLE_SIZE ||
+            c<0 ||
+            c>=BATTLE_SIZE
+        ){
+            return [];
+        }
+
+        cells.push([r,c]);
+    }
+
+    return cells;
+}
+
+
+function battleValid(cells){
+
+    if(
+        cells.length !==
+        BATTLE_FLEET[battleSelectedShip].length
+    ){
+        return false;
+    }
+
+    for(const [r,c] of cells){
+
+        if(
+            battleCurrentBoard[r][c] !== null
+        ){
+            return false;
+        }
+
+    }
+
+    return true;
+}
+
+
+function battleClearPreview(){
+
+    document
+        .querySelectorAll(
+            "#battleLeftBoard .preview,#battleLeftBoard .invalid"
+        )
+        .forEach(cell=>{
+            cell.classList.remove(
+                "preview",
+                "invalid"
+            );
+        });
+}
+
+
+function battlePreview(row,col){
+
+    if(
+        battlePhase !== "placement" ||
+        battlePlaced[battleSelectedShip]
+    ){
+        return;
+    }
+
+    battleClearPreview();
+
+    const cells = battleGetCells(
+        row,
+        col,
+        BATTLE_FLEET[battleSelectedShip].length,
+        battleOrientation
+    );
+
+    const valid = battleValid(cells);
+
+    cells.forEach(([r,c])=>{
+
+        const cell =
+            $("battleLeftBoard").children[
+                r*BATTLE_SIZE+c
+            ];
+
+        if(cell){
+
+            cell.classList.add(
+                valid ? "preview" : "invalid"
+            );
+        }
+    });
+}
+
+
+function battleRenderPlacement(){
+
+    const cells =
+        $("battleLeftBoard").children;
+
+    for(let r=0;r<BATTLE_SIZE;r++){
+
+        for(let c=0;c<BATTLE_SIZE;c++){
+
+            const cell =
+                cells[r*BATTLE_SIZE+c];
+
+            cell.className = "cell";
+
+            if(
+                battleCurrentBoard[r][c]
+            ){
+                cell.classList.add("ship");
+            }
+        }
+    }
+}
+
+
+function battleUpdateShipButtons(){
+
+    document
+        .querySelectorAll("#battleFleet .ship-choice")
+        .forEach((button,index)=>{
+
+            const used =
+                battlePlaced[index] === true;
+
+            button.disabled = used;
+
+            button.classList.toggle(
+                "used",
+                used
+            );
+
+            button.classList.toggle(
+                "active",
+                index === battleSelectedShip &&
+                !used
+            );
+
+        });
+}
+
+
+function battleNextShip(){
+
+    for(let i=0;i<BATTLE_FLEET.length;i++){
+
+        if(!battlePlaced[i]){
+            return i;
+        }
+
+    }
+
+    return -1;
+}
+
+
+function battleComplete(){
+
+    return (
+        battlePlaced.length === BATTLE_FLEET.length &&
+        battlePlaced.every(Boolean)
+    );
+}
+
+
+function battlePlaceShip(row,col){
+
+    if(
+        battlePhase !== "placement" ||
+        battlePlaced[battleSelectedShip]
+    ){
+        return;
+    }
+
+    const info =
+        BATTLE_FLEET[battleSelectedShip];
+
+    const cells =
+        battleGetCells(
+            row,
+            col,
+            info.length,
+            battleOrientation
+        );
+
+    if(!battleValid(cells)){
+
+        $("battleStatus").innerHTML =
+            "<span>❌ POSIZIONE NON VALIDA</span>";
+
+        return;
+    }
+
+    const ship = {
+        id:battleSelectedShip,
+        name:info.name,
+        length:info.length,
+        cells,
+        hits:0,
+        sunk:false
+    };
+
+    cells.forEach(([r,c])=>{
+        battleCurrentBoard[r][c] = ship;
+    });
+
+    battleCurrentShips.push(ship);
+    battlePlaced[battleSelectedShip] = true;
+
+    battleClearPreview();
+    battleRenderPlacement();
+    battleUpdateShipButtons();
+
+    const next = battleNextShip();
+
+    if(next !== -1){
+
+        battleSelectedShip = next;
+
+        battleUpdateShipButtons();
+
+        $("battleStatus").innerHTML =
+            `<span>POSIZIONA ${BATTLE_FLEET[next].name} — ${BATTLE_FLEET[next].length} CASELLE</span>`;
+
+    }else{
+
+        $("battleStatus").innerHTML =
+            "<span>FLOTTA COMPLETATA — CONFERMA</span>";
+    }
+}
+
+
+function battleCellClick(row,col,element){
+
+    if(
+        battlePhase === "placement" &&
+        element === $("battleLeftBoard")
+    ){
+        battlePlaceShip(row,col);
+        return;
+    }
+
+    if(
+        battlePhase === "battle" &&
+        element === $("battleRightBoard")
+    ){
+        battleShoot(row,col);
+    }
+}
+
+
+$("battleRotate").addEventListener(
+    "click",
+    ()=>{
+
+        if(battlePhase !== "placement"){
+            return;
+        }
+
+        battleOrientation =
+            battleOrientation === "horizontal"
+                ? "vertical"
+                : "horizontal";
+
+        battleClearPreview();
+
+        $("battleStatus").innerHTML =
+            `<span>↻ ${battleOrientation === "horizontal" ? "ORIZZONTALE" : "VERTICALE"}</span>`;
+    }
+);
+
+
+$("battleConfirm").addEventListener(
+    "click",
+    battleConfirmFleet
+);
+
+
+function battleConfirmFleet(){
+
+    if(!battleComplete()){
+
+        $("battleStatus").innerHTML =
+            "<span>❌ POSIZIONA TUTTE LE 4 NAVI</span>";
+
+        return;
+    }
+
+    if(battleMode === "ai"){
+
+        battleStartAI();
+        return;
+    }
+
+    if(battlePlayer === 1){
+
+        battlePlayer = 2;
+
+        battleCurrentBoard =
+            battleP2.board;
+
+        battleCurrentShips =
+            battleP2.ships;
+
+        battlePlaced = [];
+        battleSelectedShip = 0;
+        battleOrientation = "horizontal";
+
+        createBattleGrid(
+            $("battleLeftBoard")
+        );
+
+        battleUpdateShipButtons();
+        battleRenderPlacement();
+
+        $("battleLeftTitle").textContent =
+            battlePlayer2Name;
+
+        showOverlay(
+            battlePlayer2Name,
+            `Passa il dispositivo a ${battlePlayer2Name}. Ora puoi posizionare la sua flotta.`,
+            "⚓",
+            ()=>{
+                $("battleStatus").innerHTML =
+                    `<span>${battlePlayer2Name} — POSIZIONA LA FLOTTA</span>`;
+            }
+        );
+
+        return;
+    }
+
+    battleStartTwoPlayer();
+}
+
+
+function battleStartTwoPlayer(){
+
+    battlePhase = "battle";
+    battleActive = true;
+    battlePlayer = 1;
+
+    battlePrepareTurn();
+
+    $("battleFleet").style.display = "none";
+    $("battleControls").style.display = "none";
+
+    battleRender();
+
+    $("battleStatus").innerHTML =
+        `<span>${battlePlayer1Name} — TOCCA A TE</span>`;
+}
+
+
+function battlePrepareTurn(){
+
+    if(battlePlayer === 1){
+
+        battleCurrentBoard = battleP1.board;
+        battleCurrentShips = battleP1.ships;
+
+        battleEnemyBoard = battleP2.board;
+        battleEnemyShips = battleP2.ships;
+
+        battleShots = battleP1.shots;
+
+        $("battleLeftTitle").textContent =
+            battlePlayer1Name;
+
+        $("battleRightTitle").textContent =
+            `BERSAGLIO ${battlePlayer2Name}`;
+
+    }else{
+
+        battleCurrentBoard = battleP2.board;
+        battleCurrentShips = battleP2.ships;
+
+        battleEnemyBoard = battleP1.board;
+        battleEnemyShips = battleP1.ships;
+
+        battleShots = battleP2.shots;
+
+        $("battleLeftTitle").textContent =
+            battlePlayer2Name;
+
+        $("battleRightTitle").textContent =
+            `BERSAGLIO ${battlePlayer1Name}`;
+    }
+}
+
+
+function battleRender(){
+
+    battleRenderOwn();
+    battleRenderEnemy();
+}
+
+
+function battleRenderOwn(){
+
+    const owner =
+        battlePlayer === 1
+            ? battleP1
+            : battleP2;
+
+    const cells =
+        $("battleLeftBoard").children;
+
+    for(let r=0;r<BATTLE_SIZE;r++){
+
+        for(let c=0;c<BATTLE_SIZE;c++){
+
+            const cell =
+                cells[r*BATTLE_SIZE+c];
+
+            cell.className = "cell";
+
+            if(owner.board[r][c]){
+                cell.classList.add("ship");
+            }
+
+            const key = `${r}-${c}`;
+
+            if(
+                owner.shotsReceived[key] === "miss"
+            ){
+                cell.classList.add("miss");
+            }
+
+            if(
+                owner.shotsReceived[key] === "hit"
+            ){
+                cell.classList.add("hit");
+            }
+
+            if(
+                owner.shotsReceived[key] === "sunk"
+            ){
+                cell.classList.add("sunk");
+            }
+        }
+    }
+}
+
+
+function battleRenderEnemy(){
+
+    const cells =
+        $("battleRightBoard").children;
+
+    for(let r=0;r<BATTLE_SIZE;r++){
+
+        for(let c=0;c<BATTLE_SIZE;c++){
+
+            const cell =
+                cells[r*BATTLE_SIZE+c];
+
+            cell.className = "cell";
+
+            const key = `${r}-${c}`;
+
+            if(battleShots[key] === "miss"){
+                cell.classList.add("miss");
+            }
+
+            if(battleShots[key] === "hit"){
+                cell.classList.add("hit");
+            }
+
+            if(battleShots[key] === "sunk"){
+                cell.classList.add("sunk");
+            }
+        }
+    }
+}
+
+
+function battleShoot(row,col){
+
+    if(!battleActive){
+        return;
+    }
+
+    const key = `${row}-${col}`;
+
+    if(battleShots[key]){
+        return;
+    }
+
+    const target =
+        battleEnemyBoard[row][col];
+
+    const enemyPlayer =
+        battlePlayer === 1
+            ? battleP2
+            : battleP1;
+
+    if(target === null){
+
+        battleShots[key] = "miss";
+        enemyPlayer.shotsReceived[key] = "miss";
+
+        $("battleStatus").innerHTML =
+            "<span>💧 ACQUA</span>";
+
+    }else{
+
+        target.hits++;
+
+        battleShots[key] = "hit";
+        enemyPlayer.shotsReceived[key] = "hit";
+
+        if(target.hits >= target.length){
+
+            target.sunk = true;
+
+            target.cells.forEach(([r,c])=>{
+
+                const shipKey = `${r}-${c}`;
+
+                battleShots[shipKey] = "sunk";
+
+                enemyPlayer.shotsReceived[shipKey] =
+                    "sunk";
+            });
+
+            $("battleStatus").innerHTML =
+                "<span>💥 NAVE AFFONDATA!</span>";
+
+        }else{
+
+            $("battleStatus").innerHTML =
+                "<span>💥 COLPITO!</span>";
+        }
+    }
+
+    battleRender();
+
+    if(battleAllSunk(battleEnemyShips)){
+
+        battleFinish(
+            battleMode === "ai"
+                ? "player"
+                : `player${battlePlayer}`
+        );
+
+        return;
+    }
+
+    if(battleMode === "two"){
+
+        battlePlayer =
+            battlePlayer === 1
+                ? 2
+                : 1;
+
+        const next =
+            battlePlayer === 1
+                ? battlePlayer1Name
+                : battlePlayer2Name;
+
+        showOverlay(
+            "PASSAGGIO TURNO",
+            `Passa il dispositivo a ${next}. Non guardare la griglia dell'avversario.`,
+            "🔄",
+            ()=>{
+                battlePrepareTurn();
+
+                $("battleStatus").innerHTML =
+                    `<span>${next} — TOCCA A TE</span>`;
+
+                battleRender();
+            }
+        );
+
+        return;
+    }
+
+    setTimeout(
+        battleAIMove,
+        500
+    );
+}
+
+
+function battleAllSunk(ships){
+
+    return ships.every(ship=>ship.sunk);
+}
+
+
+function battleCreateAIFleet(){
+
+    const board = battleMatrix();
+    const ships = [];
+
+    BATTLE_FLEET.forEach((info,index)=>{
+
+        let placed = false;
+
+        while(!placed){
+
+            const direction =
+                Math.random()<.5
+                    ? "horizontal"
+                    : "vertical";
+
+            const row =
+                Math.floor(Math.random()*BATTLE_SIZE);
+
+            const col =
+                Math.floor(Math.random()*BATTLE_SIZE);
+
+            const cells =
+                battleGetCellsForBoard(
+                    row,
+                    col,
+                    info.length,
+                    direction
+                );
+
+            if(
+                cells.length !== info.length
+            ){
+                continue;
+            }
+
+            if(
+                cells.some(
+                    ([r,c])=>board[r][c]
+                )
+            ){
+                continue;
+            }
+
+            const ship = {
+                id:index,
+                name:info.name,
+                length:info.length,
+                cells,
+                hits:0,
+                sunk:false
+            };
+
+            cells.forEach(([r,c])=>{
+                board[r][c] = ship;
+            });
+
+            ships.push(ship);
+            placed = true;
+        }
+    });
+
+    return {
+        board,
+        ships
+    };
+}
+
+
+function battleGetCellsForBoard(
+    row,
+    col,
+    length,
+    direction
+){
+
+    const cells = [];
+
+    for(let i=0;i<length;i++){
+
+        const r =
+            direction === "vertical"
+                ? row+i
+                : row;
+
+        const c =
+            direction === "horizontal"
+                ? col+i
+                : col;
+
+        if(
+            r<0 ||
+            r>=BATTLE_SIZE ||
+            c<0 ||
+            c>=BATTLE_SIZE
+        ){
+            return [];
+        }
+
+        cells.push([r,c]);
+    }
+
+    return cells;
+}
+
+
+function battleStartAI(){
+
+    battlePhase = "battle";
+    battleActive = true;
+    battlePlayer = 1;
+
+    const ai = battleCreateAIFleet();
+
+    battleAI = {
+        board:ai.board,
+        ships:ai.ships,
+        shots:{},
+        targets:[]
+    };
+
+    battleCurrentBoard = battleP1.board;
+    battleCurrentShips = battleP1.ships;
+
+    battleEnemyBoard = battleAI.board;
+    battleEnemyShips = battleAI.ships;
+    battleShots = battleP1.shots;
+
+    $("battleFleet").style.display = "none";
+    $("battleControls").style.display = "none";
+
+    $("battleLeftTitle").textContent =
+        "LA TUA FLOTTA";
+
+    $("battleRightTitle").textContent =
+        "BERSAGLIO";
+
+    $("battleStatus").innerHTML =
+        "<span>🎯 TOCCA A TE — SCEGLI UNA CASELLA</span>";
+
+    battleRender();
+}
+
+
+function battleAIChooseShot(){
+
+    const available = [];
+
+    for(let r=0;r<BATTLE_SIZE;r++){
+
+        for(let c=0;c<BATTLE_SIZE;c++){
+
+            const key = `${r}-${c}`;
+
+            if(!battleP1.shotsReceived[key]){
+
+                available.push({
+                    row:r,
+                    col:c
+                });
+            }
+        }
+    }
+
+    if(!available.length){
+        return null;
+    }
+
+    if(battleDifficulty === "hard"){
+
+        const priority = [];
+
+        for(let r=0;r<BATTLE_SIZE;r++){
+
+            for(let c=0;c<BATTLE_SIZE;c++){
+
+                const key = `${r}-${c}`;
+
+                if(
+                    battleP1.shotsReceived[key] !== "hit"
+                ){
+                    continue;
+                }
+
+                const dirs = [
+                    [1,0],
+                    [-1,0],
+                    [0,1],
+                    [0,-1]
+                ];
+
+                dirs.forEach(([dr,dc])=>{
+
+                    const nr = r+dr;
+                    const nc = c+dc;
+
+                    if(
+                        nr>=0 &&
+                        nr<BATTLE_SIZE &&
+                        nc>=0 &&
+                        nc<BATTLE_SIZE
+                    ){
+
+                        const k = `${nr}-${nc}`;
+
+                        if(
+                            !battleP1.shotsReceived[k]
+                        ){
+                            priority.push({
+                                row:nr,
+                                col:nc
+                            });
+                        }
+                    }
+                });
+            }
+        }
+
+        if(priority.length){
+
+            return priority[
+                Math.floor(
+                    Math.random()*priority.length
+                )
+            ];
+        }
+    }
+
+    if(battleDifficulty === "medium"){
+
+        const smart =
+            available.filter(
+                move =>
+                    (move.row+move.col)%2===0
+            );
+
+        if(smart.length){
+
+            return smart[
+                Math.floor(
+                    Math.random()*smart.length
+                )
+            ];
+        }
+    }
+
+    return available[
+        Math.floor(
+            Math.random()*available.length
+        )
+    ];
+}
+
+
+function battleAIMove(){
+
+    if(!battleActive){
+        return;
+    }
+
+    const move = battleAIChooseShot();
+
+    if(!move){
+        return;
+    }
+
+    const r = move.row;
+    const c = move.col;
+    const key = `${r}-${c}`;
+
+    const target =
+        battleP1.board[r][c];
+
+    if(target === null){
+
+        battleP1.shotsReceived[key] =
+            "miss";
+
+        $("battleStatus").innerHTML =
+            "<span>💧 L'IA HA FATTO ACQUA</span>";
+
+    }else{
+
+        target.hits++;
+
+        battleP1.shotsReceived[key] =
+            "hit";
+
+        if(target.hits >= target.length){
+
+            target.sunk = true;
+
+            target.cells.forEach(([sr,sc])=>{
+
+                battleP1.shotsReceived[
+                    `${sr}-${sc}`
+                ] = "sunk";
+            });
+
+            $("battleStatus").innerHTML =
+                "<span>☠️ L'IA HA AFFONDATO UNA NAVE!</span>";
+
+        }else{
+
+            $("battleStatus").innerHTML =
+                "<span>💥 L'IA TI HA COLPITO!</span>";
+        }
+    }
+
+    battleRender();
+
+    if(
+        battleAllSunk(battleP1.ships)
+    ){
+
+        battleFinish("ai");
+
+        return;
+    }
+
+    setTimeout(()=>{
+
+        $("battleStatus").innerHTML =
+            "<span>🎯 TOCCA A TE</span>";
+
+    },450);
+}
+
+
+function battleFinish(winner){
+
+    battleActive = false;
+
+    if(winner === "player"){
+
+        $("battleResult").textContent =
+            "🏆 HAI VINTO!";
+
+    }else if(winner === "ai"){
+
+        $("battleResult").textContent =
+            "☠️ HAI PERSO!";
+
+    }else{
+
+        const player =
+            winner === "player1"
+                ? battlePlayer1Name
+                : battlePlayer2Name;
+
+        $("battleResult").textContent =
+            `🏆 ${player} HA VINTO!`;
+    }
+
+    $("battleStatus").innerHTML =
+        "<span>PARTITA TERMINATA</span>";
+}
+
+
+function battleReset(){
+
+    battleP1 = battlePlayerObject();
+    battleP2 = battlePlayerObject();
+
+    battlePlayer = 1;
+    battlePhase = "placement";
+    battleOrientation = "horizontal";
+    battleSelectedShip = 0;
+    battlePlaced = [];
+
+    battleCurrentBoard = battleP1.board;
+    battleCurrentShips = battleP1.ships;
+
+    battleEnemyBoard = null;
+    battleEnemyShips = null;
+
+    battleShots = battleP1.shots;
+
+    battleAI = null;
+    battleActive = false;
+
+    $("battleFleet").style.display = "flex";
+    $("battleControls").style.display = "flex";
+
+    $("battleResult").textContent = "";
+
+    createBattleGrid(
+        $("battleLeftBoard")
+    );
+
+    createBattleGrid(
+        $("battleRightBoard")
+    );
+
+    battleUpdateShipButtons();
+    battleRenderPlacement();
+
+    $("battleLeftTitle").textContent =
+        battleMode === "two"
+            ? battlePlayer1Name
+            : "LA TUA FLOTTA";
+
+    $("battleRightTitle").textContent =
+        "BERSAGLIO";
+
+    $("battleStatus").innerHTML =
+        `<span>POSIZIONA CORAZZATA — 4 CASELLE</span>`;
+}
+
+
+document
+    .querySelectorAll(".battle-mode")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                battleMode =
+                    button.dataset.mode;
+
+                document
+                    .querySelectorAll(".battle-mode")
+                    .forEach(b=>{
+                        b.classList.toggle(
+                            "active",
+                            b === button
+                        );
+                    });
+
+                $("battleLevels")
+                    .classList.toggle(
+                        "show",
+                        battleMode === "ai"
+                    );
+
+                /*
+                 * IMPORTANTE:
+                 * il prompt viene mostrato SOLO
+                 * entrando/selezionando 2 giocatori.
+                 */
+                if(battleMode === "two"){
+                    askBattlePlayerNames();
+                }
+
+                battleReset();
+            }
+        );
+    });
+
+
+document
+    .querySelectorAll(".battle-level")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                battleDifficulty =
+                    button.dataset.level;
+
+                document
+                    .querySelectorAll(".battle-level")
+                    .forEach(b=>{
+                        b.classList.toggle(
+                            "active",
+                            b === button
+                        );
+                    });
+
+                battleReset();
+            }
+        );
+    });
+
+
+document
+    .querySelectorAll("#battleFleet .ship-choice")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                const index =
+                    Number(button.dataset.index);
+
+                if(
+                    battlePlaced[index]
+                ){
+                    return;
+                }
+
+                battleSelectedShip = index;
+
+                battleUpdateShipButtons();
+                battleClearPreview();
+            }
+        );
+    });
+
+
+$("battleRestart").addEventListener(
+    "click",
+    battleReset
+);
+
+
+/* =========================================================
+   FORZA 4
+========================================================= */
+
+const CONNECT_ROWS = 6;
+const CONNECT_COLS = 7;
+
+let connectMode = "two";
+let connectDifficulty = "easy";
+
+let connectBoard;
+let connectPlayer;
+let connectActive;
+let connectWinCells = [];
+
+let connectPlayer1Name = "GIOCATORE 1";
+let connectPlayer2Name = "GIOCATORE 2";
+
+let connectScore = {
+    red:0,
+    yellow:0
+};
+
+
+function askConnectPlayerNames(){
+
+    const name1 =
+        prompt(
+            "Nome del Giocatore 1:",
+            ""
+        );
+
+    const name2 =
+        prompt(
+            "Nome del Giocatore 2:",
+            ""
+        );
+
+    connectPlayer1Name =
+        name1 && name1.trim()
+            ? name1.trim()
+            : "GIOCATORE 1";
+
+    connectPlayer2Name =
+        name2 && name2.trim()
+            ? name2.trim()
+            : "GIOCATORE 2";
+
+    $("connectPlayer1Name").textContent =
+        connectPlayer1Name;
+
+    $("connectPlayer2Name").textContent =
+        connectPlayer2Name;
+
+    connectUpdateScore();
+}
+
+
+function connectUpdateScore(){
+
+    $("connectPlayer1Score").textContent =
+        connectScore.red;
+
+    $("connectPlayer2Score").textContent =
+        connectScore.yellow;
+}
+
+
+function connectEmpty(){
+
+    return Array.from(
+        {length:CONNECT_ROWS},
+        ()=>Array(CONNECT_COLS).fill(null)
+    );
+}
+
+
+function connectRender(){
+
+    const board =
+        $("connectBoard");
+
+    board.innerHTML = "";
+
+    for(let r=0;r<CONNECT_ROWS;r++){
+
+        for(let c=0;c<CONNECT_COLS;c++){
+
+            const cell =
+                document.createElement("button");
+
+            cell.type = "button";
+            cell.className = "connect-cell";
+
+            if(connectBoard[r][c]){
+                cell.classList.add(
+                    connectBoard[r][c]
+                );
+            }
+
+            if(
+                connectWinCells.some(
+                    p=>p[0]===r && p[1]===c
+                )
+            ){
+                cell.classList.add("win");
+            }
+
+            cell.addEventListener(
+                "click",
+                ()=>connectDrop(c)
+            );
+
+            board.appendChild(cell);
+        }
+    }
+}
+
+
+function connectDrop(col, isAI = false){
+
+    if(!connectActive){
+        return;
+    }
+
+    if(
+        !isAI &&
+        connectMode === "ai" &&
+        connectPlayer === "yellow"
+    ){
+        return;
+    }
+
+    let row = -1;
+
+    for(
+        let r=CONNECT_ROWS-1;
+        r>=0;
+        r--
+    ){
+
+        if(!connectBoard[r][col]){
+            row = r;
+            break;
+        }
+    }
+
+    if(row === -1){
+        return;
+    }
+
+    const piece =
+        connectPlayer;
+
+    connectBoard[row][col] = piece;
+
+    const result =
+        connectCheck(
+            row,
+            col,
+            piece
+        );
+
+    connectRender();
+
+    if(result){
+
+        connectEnd(
+            piece === "red"
+                ? `🏆 🔴 ${connectPlayer1Name} HA VINTO!`
+                : `🏆 🟡 ${
+                    connectMode === "ai"
+                        ? "HAI VINTO!"
+                        : connectPlayer2Name + " HA VINTO!"
+                }`,
+            result
+        );
+
+        return;
+    }
+
+    if(
+        connectBoard.every(
+            row=>row.every(Boolean)
+        )
+    ){
+
+        connectEnd(
+            "🤝 PAREGGIO!",
+            []
+        );
+
+        return;
+    }
+
+    connectPlayer =
+        connectPlayer === "red"
+            ? "yellow"
+            : "red";
+
+    connectStatus();
+
+    if(
+        connectMode === "ai" &&
+        connectPlayer === "yellow"
+    ){
+
+        setTimeout(
+            connectAIMove,
+            450
+        );
+    }
+}
+
+
+function connectCheck(row,col,piece){
+
+    const dirs = [
+        [1,0],
+        [0,1],
+        [1,1],
+        [1,-1]
+    ];
+
+    for(const [dr,dc] of dirs){
+
+        const line = [
+            [row,col]
+        ];
+
+        for(let i=1;i<4;i++){
+
+            const r = row+dr*i;
+            const c = col+dc*i;
+
+            if(
+                r<0 ||
+                r>=CONNECT_ROWS ||
+                c<0 ||
+                c>=CONNECT_COLS ||
+                connectBoard[r][c] !== piece
+            ){
+                break;
+            }
+
+            line.push([r,c]);
+        }
+
+        for(let i=1;i<4;i++){
+
+            const r = row-dr*i;
+            const c = col-dc*i;
+
+            if(
+                r<0 ||
+                r>=CONNECT_ROWS ||
+                c<0 ||
+                c>=CONNECT_COLS ||
+                connectBoard[r][c] !== piece
+            ){
+                break;
+            }
+
+            line.push([r,c]);
+        }
+
+        if(line.length >= 4){
+            return line;
+        }
+    }
+
+    return null;
+}
+
+
+function connectStatus(){
+
+    if(connectPlayer === "red"){
+
+        $("connectStatus").innerHTML =
+            `<span>🔴 ${connectPlayer1Name} — TOCCA A TE</span>`;
+
+    }else{
+
+        $("connectStatus").innerHTML =
+            connectMode === "ai"
+                ? "<span>🟡 IA — STA PENSANDO...</span>"
+                : `<span>🟡 ${connectPlayer2Name} — TOCCA A TE</span>`;
+    }
+}
+
+
+function connectEnd(message,cells){
+
+    connectActive = false;
+    connectWinCells = cells || [];
+
+    if(connectPlayer === "red"){
+        connectScore.red++;
+    }else{
+        connectScore.yellow++;
+    }
+
+    connectUpdateScore();
+
+    connectRender();
+
+    $("connectResult").textContent =
+        message;
+
+    $("connectStatus").innerHTML =
+        "<span>PARTITA TERMINATA</span>";
+}
+
+
+function connectAIMove(){
+
+    if(
+        !connectActive ||
+        connectMode !== "ai" ||
+        connectPlayer !== "yellow"
+    ){
+        return;
+    }
+
+    let col;
+
+    if(connectDifficulty === "easy"){
+
+        col =
+            connectRandomColumn();
+
+    }else if(connectDifficulty === "medium"){
+
+        col =
+            connectBestColumn(false);
+
+    }else{
+
+        col =
+            connectBestColumn(true);
+    }
+
+    if(col !== null){
+        connectDrop(col,true);
+    }
+}
+
+
+function connectAvailableColumns(){
+
+    const result = [];
+
+    for(let c=0;c<CONNECT_COLS;c++){
+
+        if(!connectBoard[0][c]){
+            result.push(c);
+        }
+    }
+
+    return result;
+}
+
+
+function connectRandomColumn(){
+
+    const cols =
+        connectAvailableColumns();
+
+    if(!cols.length){
+        return null;
+    }
+
+    return cols[
+        Math.floor(
+            Math.random()*cols.length
+        )
+    ];
+}
+
+
+function connectClone(board){
+
+    return board.map(
+        row=>[...row]
+    );
+}
+
+
+function connectSimulate(
+    board,
+    col,
+    piece
+){
+
+    for(
+        let r=CONNECT_ROWS-1;
+        r>=0;
+        r--
+    ){
+
+        if(!board[r][col]){
+
+            board[r][col] = piece;
+
+            return r;
+        }
+    }
+
+    return -1;
+}
+
+
+function connectCheckBoard(
+    board,
+    row,
+    col,
+    piece
+){
+
+    if(row < 0){
+        return false;
+    }
+
+    const dirs = [
+        [1,0],
+        [0,1],
+        [1,1],
+        [1,-1]
+    ];
+
+    for(const [dr,dc] of dirs){
+
+        let count = 1;
+
+        for(const sign of [1,-1]){
+
+            for(let i=1;i<4;i++){
+
+                const r =
+                    row+dr*i*sign;
+
+                const c =
+                    col+dc*i*sign;
+
+                if(
+                    r<0 ||
+                    r>=CONNECT_ROWS ||
+                    c<0 ||
+                    c>=CONNECT_COLS ||
+                    board[r][c] !== piece
+                ){
+                    break;
+                }
+
+                count++;
+            }
+        }
+
+        if(count>=4){
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+function connectBestColumn(hard){
+
+    const available =
+        connectAvailableColumns();
+
+    if(!available.length){
+        return null;
+    }
+
+    /* VINCI SUBITO */
+
+    for(const col of available){
+
+        const copy =
+            connectClone(connectBoard);
+
+        const row =
+            connectSimulate(
+                copy,
+                col,
+                "yellow"
+            );
+
+        if(
+            connectCheckBoard(
+                copy,
+                row,
+                col,
+                "yellow"
+            )
+        ){
+            return col;
+        }
+    }
+
+    /* BLOCCA */
+
+    for(const col of available){
+
+        const copy =
+            connectClone(connectBoard);
+
+        const row =
+            connectSimulate(
+                copy,
+                col,
+                "red"
+            );
+
+        if(
+            connectCheckBoard(
+                copy,
+                row,
+                col,
+                "red"
+            )
+        ){
+            return col;
+        }
+    }
+
+    if(!hard){
+
+        if(available.includes(3)){
+            return 3;
+        }
+
+        return available[
+            Math.floor(
+                Math.random()*available.length
+            )
+        ];
+    }
+
+    const scores = [];
+
+    for(const col of available){
+
+        let score = 0;
+
+        score +=
+            6 -
+            Math.abs(3-col);
+
+        const copy =
+            connectClone(connectBoard);
+
+        const row =
+            connectSimulate(
+                copy,
+                col,
+                "yellow"
+            );
+
+        if(row>=0){
+
+            const directions = [
+                [1,0],
+                [0,1],
+                [1,1],
+                [1,-1]
+            ];
+
+            directions.forEach(
+                ([dr,dc])=>{
+
+                    for(let i=1;i<3;i++){
+
+                        const r =
+                            row+dr*i;
+
+                        const c =
+                            col+dc*i;
+
+                        if(
+                            r>=0 &&
+                            r<CONNECT_ROWS &&
+                            c>=0 &&
+                            c<CONNECT_COLS &&
+                            copy[r][c] === "yellow"
+                        ){
+                            score += 2;
+                        }
+                    }
+                }
+            );
+        }
+
+        const opponentCopy =
+            connectClone(connectBoard);
+
+        const opponentRow =
+            connectSimulate(
+                opponentCopy,
+                col,
+                "red"
+            );
+
+        if(
+            connectCheckBoard(
+                opponentCopy,
+                opponentRow,
+                col,
+                "red"
+            )
+        ){
+            score -= 100;
+        }
+
+        scores.push({
+            col,
+            score
+        });
+    }
+
+    scores.sort(
+        (a,b)=>b.score-a.score
+    );
+
+    return scores[0].col;
+}
+
+
+function connectReset(){
+
+    connectBoard =
+        connectEmpty();
+
+    connectPlayer =
+        "red";
+
+    connectActive =
+        true;
+
+    connectWinCells = [];
+
+    $("connectResult").textContent = "";
+
+    connectUpdateScore();
+    connectRender();
+    connectStatus();
+}
+
+
+document
+    .querySelectorAll(".connect-mode")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                connectMode =
+                    button.dataset.mode;
+
+                document
+                    .querySelectorAll(".connect-mode")
+                    .forEach(b=>{
+
+                        b.classList.toggle(
+                            "active",
+                            b === button
+                        );
+
+                    });
+
+                $("connectLevels")
+                    .classList.toggle(
+                        "show",
+                        connectMode === "ai"
+                    );
+
+                if(connectMode === "two"){
+
+                    connectScore = {
+                        red:0,
+                        yellow:0
+                    };
+
+                    askConnectPlayerNames();
+
+                }else{
+
+                    $("connectPlayer1Name").textContent =
+                        connectPlayer1Name;
+
+                    $("connectPlayer2Name").textContent =
+                        "IA";
+
+                    connectScore = {
+                        red:0,
+                        yellow:0
+                    };
+
+                    connectUpdateScore();
+                }
+
+                connectReset();
+            }
+        );
+    });
+
+
+document
+    .querySelectorAll(".connect-level")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                connectDifficulty =
+                    button.dataset.level;
+
+                document
+                    .querySelectorAll(".connect-level")
+                    .forEach(b=>{
+
+                        b.classList.toggle(
+                            "active",
+                            b === button
+                        );
+
+                    });
+
+                connectReset();
+            }
+        );
+    });
+
+
+$("connectRestart").addEventListener(
+    "click",
+    connectReset
+);
+
+
+$("connectNew").addEventListener(
+    "click",
+    connectReset
+);
+
+
+/* =========================================================
+   TRIS
+========================================================= */
+
+let ticMode = "two";
+let ticDifficulty = "easy";
+
+let ticBoard;
+let ticPlayer;
+let ticActive;
+let ticWinLine = [];
+
+let ticPlayer1Name = "GIOCATORE 1";
+let ticPlayer2Name = "GIOCATORE 2";
+
+let ticScore = {
+    x:0,
+    o:0
+};
+
+
+const TIC_LINES = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+];
+
+
+function askTicPlayerNames(){
+
+    const name1 =
+        prompt(
+            "Nome del Giocatore 1:",
+            ""
+        );
+
+    const name2 =
+        prompt(
+            "Nome del Giocatore 2:",
+            ""
+        );
+
+    ticPlayer1Name =
+        name1 && name1.trim()
+            ? name1.trim()
+            : "GIOCATORE 1";
+
+    ticPlayer2Name =
+        name2 && name2.trim()
+            ? name2.trim()
+            : "GIOCATORE 2";
+
+    $("ticPlayer1Name").textContent =
+        ticPlayer1Name;
+
+    $("ticPlayer2Name").textContent =
+        ticPlayer2Name;
+
+    ticUpdateScore();
+}
+
+
+function ticUpdateScore(){
+
+    $("ticPlayer1Score").textContent =
+        ticScore.x;
+
+    $("ticPlayer2Score").textContent =
+        ticScore.o;
+}
+
+
+function ticReset(){
+
+    ticBoard =
+        Array(9).fill(null);
+
+    ticPlayer = "x";
+    ticActive = true;
+    ticWinLine = [];
+
+    $("ticResult").textContent = "";
+
+    /*
+     * Se siamo contro IA il secondo nome
+     * deve rimanere IA.
+     */
+    if(ticMode === "ai"){
+
+        $("ticPlayer1Name").textContent =
+            ticPlayer1Name;
+
+        $("ticPlayer2Name").textContent =
+            "IA";
+
+    }else{
+
+        $("ticPlayer1Name").textContent =
+            ticPlayer1Name;
+
+        $("ticPlayer2Name").textContent =
+            ticPlayer2Name;
+    }
+
+    ticUpdateScore();
+    ticRender();
+    ticStatus();
+}
+
+
+function ticRender(){
+
+    const board =
+        $("ticBoard");
+
+    board.innerHTML = "";
+
+    ticBoard.forEach(
+        (value,index)=>{
+
+            const cell =
+                document.createElement("button");
+
+            cell.type = "button";
+            cell.className = "tic-cell";
+
+            if(value){
+
+                cell.textContent =
+                    value.toUpperCase();
+
+                cell.classList.add(value);
+            }
+
+            if(
+                ticWinLine.includes(index)
+            ){
+                cell.classList.add("win");
+            }
+
+            cell.addEventListener(
+                "click",
+                ()=>ticMove(index)
+            );
+
+            board.appendChild(cell);
+        }
+    );
+}
+
+
+function ticStatus(){
+
+    if(ticPlayer === "x"){
+
+        $("ticStatus").innerHTML =
+            `<span>❌ ${ticPlayer1Name} — TOCCA A TE</span>`;
+
+    }else{
+
+        $("ticStatus").innerHTML =
+            ticMode === "ai"
+                ? "<span>⭕ IA — STA PENSANDO...</span>"
+                : `<span>⭕ ${ticPlayer2Name} — TOCCA A TE</span>`;
+    }
+}
+
+
+function ticMove(index){
+
+    if(
+        !ticActive ||
+        ticBoard[index]
+    ){
+        return;
+    }
+
+    if(
+        ticMode === "ai" &&
+        ticPlayer === "o"
+    ){
+        return;
+    }
+
+    ticBoard[index] = ticPlayer;
+
+    const result =
+        ticCheck();
+
+    ticRender();
+
+    if(result){
+
+        ticEnd(
+            ticPlayer === "x"
+                ? `🏆 ❌ ${ticPlayer1Name} HA VINTO!`
+                : `🏆 ⭕ ${
+                    ticMode === "ai"
+                        ? "HAI VINTO L'IA!"
+                        : ticPlayer2Name + " HA VINTO!"
+                }`,
+            result
+        );
+
+        return;
+    }
+
+    if(
+        ticBoard.every(Boolean)
+    ){
+
+        ticEnd(
+            "🤝 PAREGGIO!",
+            []
+        );
+
+        return;
+    }
+
+    ticPlayer =
+        ticPlayer === "x"
+            ? "o"
+            : "x";
+
+    ticStatus();
+
+    if(
+        ticMode === "ai" &&
+        ticPlayer === "o"
+    ){
+
+        setTimeout(
+            ticAIMove,
+            400
+        );
+    }
+}
+
+
+function ticCheck(){
+
+    for(const line of TIC_LINES){
+
+        const [a,b,c] = line;
+
+        if(
+            ticBoard[a] &&
+            ticBoard[a] === ticBoard[b] &&
+            ticBoard[a] === ticBoard[c]
+        ){
+            return line;
+        }
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   TRIS — PUNTEGGIO CORRETTO
+========================================================= */
+
+function ticEnd(message,line){
+
+    ticActive = false;
+    ticWinLine = line || [];
+
+    /*
+     * CORREZIONE:
+     * il punteggio viene aggiornato sia in 2 giocatori
+     * sia contro l'IA.
+     *
+     * X = giocatore 1
+     * O = giocatore 2 / IA
+     */
+    if(ticPlayer === "x"){
+        ticScore.x++;
+    }else{
+        ticScore.o++;
+    }
+
+    ticUpdateScore();
+
+    ticRender();
+
+    $("ticResult").textContent =
+        message;
+
+    $("ticStatus").innerHTML =
+        "<span>PARTITA TERMINATA</span>";
+}
+
+
+/* =========================================================
+   TRIS AI
+========================================================= */
+
+function ticAIMove(){
+
+    if(
+        !ticActive ||
+        ticMode !== "ai"
+    ){
+        return;
+    }
+
+    let move;
+
+    if(ticDifficulty === "easy"){
+
+        move =
+            ticRandomMove();
+
+    }else if(ticDifficulty === "medium"){
+
+        move =
+            ticMediumMove();
+
+    }else{
+
+        move =
+            ticBestMove();
+    }
+
+    if(move !== null){
+        ticBoard[move] = "o";
+    }
+
+    const result =
+        ticCheck();
+
+    ticRender();
+
+    if(result){
+
+        ticEnd(
+            "☠️ HAI PERSO CONTRO L'IA!",
+            result
+        );
+
+        return;
+    }
+
+    if(
+        ticBoard.every(Boolean)
+    ){
+
+        ticEnd(
+            "🤝 PAREGGIO!",
+            []
+        );
+
+        return;
+    }
+
+    ticPlayer = "x";
+
+    ticStatus();
+}
+
+
+function ticAvailable(){
+
+    return ticBoard
+        .map(
+            (v,i)=>v ? null : i
+        )
+        .filter(
+            v=>v!==null
+        );
+}
+
+
+function ticRandomMove(){
+
+    const moves = ticAvailable();
+
+    if(!moves.length){
+        return null;
+    }
+
+    return moves[
+        Math.floor(
+            Math.random()*moves.length
+        )
+    ];
+}
+
+
+function ticMediumMove(){
+
+    for(const move of ticAvailable()){
+
+        ticBoard[move] = "o";
+
+        if(ticCheck()){
+
+            ticBoard[move] = null;
+
+            return move;
+        }
+
+        ticBoard[move] = null;
+    }
+
+
+    for(const move of ticAvailable()){
+
+        ticBoard[move] = "x";
+
+        if(ticCheck()){
+
+            ticBoard[move] = null;
+
+            return move;
+        }
+
+        ticBoard[move] = null;
+    }
+
+
+    if(!ticBoard[4]){
+        return 4;
+    }
+
+    const corners =
+        [0,2,6,8]
+            .filter(i=>!ticBoard[i]);
+
+    if(corners.length){
+
+        return corners[
+            Math.floor(
+                Math.random()*corners.length
+            )
+        ];
+    }
+
+    return ticRandomMove();
+}
+
+
+function ticBestMove(){
+
+    let bestScore = -Infinity;
+    let bestMove = null;
+
+    for(const move of ticAvailable()){
+
+        ticBoard[move] = "o";
+
+        const score =
+            ticMinimax(
+                ticBoard,
+                false
+            );
+
+        ticBoard[move] = null;
+
+        if(score > bestScore){
+
+            bestScore = score;
+            bestMove = move;
+        }
+    }
+
+    return bestMove;
+}
+
+
+function ticMinimax(board,isMax){
+
+    const winner =
+        ticEvaluate(board);
+
+    if(winner !== null){
+        return winner;
+    }
+
+    const moves =
+        board
+            .map(
+                (v,i)=>v ? null : i
+            )
+            .filter(
+                v=>v!==null
+            );
+
+    if(!moves.length){
+        return 0;
+    }
+
+    if(isMax){
+
+        let best = -Infinity;
+
+        for(const move of moves){
+
+            board[move] = "o";
+
+            best =
+                Math.max(
+                    best,
+                    ticMinimax(
+                        board,
+                        false
+                    )
+                );
+
+            board[move] = null;
+        }
+
+        return best;
+
+    }else{
+
+        let best = Infinity;
+
+        for(const move of moves){
+
+            board[move] = "x";
+
+            best =
+                Math.min(
+                    best,
+                    ticMinimax(
+                        board,
+                        true
+                    )
+                );
+
+            board[move] = null;
+        }
+
+        return best;
+    }
+}
+
+
+function ticEvaluate(board){
+
+    for(const [a,b,c] of TIC_LINES){
+
+        if(
+            board[a] &&
+            board[a] === board[b] &&
+            board[a] === board[c]
+        ){
+
+            return board[a] === "o"
+                ? 10
+                : -10;
+        }
+    }
+
+    if(board.every(Boolean)){
+        return 0;
+    }
+
+    return null;
+}
+
+
+/* =========================================================
+   TRIS EVENTI
+========================================================= */
+
+document
+    .querySelectorAll(".tic-mode")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                ticMode =
+                    button.dataset.mode;
+
+                document
+                    .querySelectorAll(".tic-mode")
+                    .forEach(b=>{
+
+                        b.classList.toggle(
+                            "active",
+                            b===button
+                        );
+
+                    });
+
+                $("ticLevels")
+                    .classList.toggle(
+                        "show",
+                        ticMode === "ai"
+                    );
+
+                /*
+                 * 2 GIOCATORI:
+                 * chiedi i nomi e azzera il punteggio.
+                 */
+                if(ticMode === "two"){
+
+                    ticScore = {
+                        x:0,
+                        o:0
+                    };
+
+                    askTicPlayerNames();
+
+                }else{
+
+                    /*
+                     * VS IA:
+                     * nessun prompt.
+                     */
+                    $("ticPlayer1Name").textContent =
+                        ticPlayer1Name;
+
+                    $("ticPlayer2Name").textContent =
+                        "IA";
+                }
+
+                ticUpdateScore();
+                ticReset();
+            }
+        );
+    });
+
+
+document
+    .querySelectorAll(".tic-level")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                ticDifficulty =
+                    button.dataset.level;
+
+                document
+                    .querySelectorAll(".tic-level")
+                    .forEach(b=>{
+
+                        b.classList.toggle(
+                            "active",
+                            b===button
+                        );
+
+                    });
+
+                ticReset();
+            }
+        );
+    });
+
+
+$("ticRestart").addEventListener(
+    "click",
+    ticReset
+);
+
+
+$("ticNew").addEventListener(
+    "click",
+    ticReset
+);
+
+
+/* =========================================================
+   START
+========================================================= */
+
+battleReset();
+
+connectReset();
+
+ticReset();
+
+showScreen("home");
+
+</script>
+
+</body>
+</html>
